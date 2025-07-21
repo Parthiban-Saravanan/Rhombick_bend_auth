@@ -1,50 +1,31 @@
 const express = require("express");
 const router = express.Router();
-const mongoose = require("mongoose");
-const {
-  createInvoice,
-  getInvoices,
-  getInvoice,
-  updateInvoice,
-  deleteInvoice,
-  deleteInvoiceItem,
-  addInvoiceItem,
-  getInvoiceItem,
-  updateInvoiceItem
-} = require("../controller/invoice.controller");
+const invoiceController = require("../controller/invoice.controller");
 
-// Parameter validation middleware
-router.param('invoiceId', (req, res, next, id) => {
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: "Invalid invoice ID format" });
+// Verify controller methods exist
+const requiredMethods = [
+  'getAllInvoices', 
+  'getInvoiceById',
+  'createInvoice',
+  'updateInvoice',
+  'deleteInvoice'
+];
+
+requiredMethods.forEach(method => {
+  if (typeof invoiceController[method] !== 'function') {
+    console.error(`❌ Missing or invalid method: ${method}`);
+    process.exit(1);
   }
-  next();
 });
 
-router.param('itemId', (req, res, next, id) => {
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: "Invalid item ID format" });
-  }
-  next();
-});
-
-// Main invoice routes
+// Routes
 router.route("/")
-  .get(getInvoices)
-  .post(createInvoice);
+  .get(invoiceController.getAllInvoices)
+  .post(invoiceController.createInvoice);
 
 router.route("/:invoiceId")
-  .get(getInvoice)
-  .put(updateInvoice)
-  .delete(deleteInvoice);
-
-// Nested item routes
-router.route("/:invoiceId/items")
-  .post(addInvoiceItem);
-
-router.route("/:invoiceId/items/:itemId")
-  .get(getInvoiceItem)
-  .put(updateInvoiceItem)
-  .delete(deleteInvoiceItem);
+  .get(invoiceController.getInvoiceById)
+  .put(invoiceController.updateInvoice)
+  .delete(invoiceController.deleteInvoice);
 
 module.exports = router;

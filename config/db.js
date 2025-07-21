@@ -1,16 +1,12 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
 const connectDB = async () => {
   try {
-    const connect = await mongoose.connect(process.env.MONGO_URI, {
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
-
-    console.log(`MongoDB connected successfully ${connect.connection.host}`);
-  } catch (error) {
-    console.log(`Error to connect DB: ${error.message}`);
-    process.exit();
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log('MongoDB connected successfully', mongoose.connection.host);
+  } catch (err) {
+    console.error('MongoDB connection error:', err);
+    process.exit(1);
   }
 };
 

@@ -1,14 +1,12 @@
 const Customer = require("../models/customer.model");
 const mongoose = require("mongoose");
 
-// Change all exports to CommonJS syntax
-const getCustomer = async (req, res) => {
+const getAllCustomers = async (req, res) => {
   try {
-    // Get page and limit from query parameters, default to 1 and 10 if not provided
     const { page = 1, limit = 10, search = "", sort = "_id" } = req.query;
     const skip = (page - 1) * limit;
-    // Create search query
-     const searchQuery = search
+    
+    const searchQuery = search
       ? {
           $or: [
             { customerId: { $regex: search, $options: "i" } },
@@ -48,7 +46,7 @@ const getCustomer = async (req, res) => {
   }
 };
 
-const postCustomer = async (req, res) => {
+const createCustomer = async (req, res) => {
   const customer = req.body;
   const newCustomer = new Customer(customer);
 
@@ -61,7 +59,7 @@ const postCustomer = async (req, res) => {
   }
 };
 
-const putCustomer = async (req, res) => {
+const updateCustomer = async (req, res) => {
   const { id } = req.params;
   const customer = req.body;
   if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -91,7 +89,7 @@ const deleteCustomer = async (req, res) => {
   }
 };
 
-const getCustomerByID = async (req, res) => {
+const getCustomerById = async (req, res) => {
   const { id } = req.params;
   if (!mongoose.Types.ObjectId.isValid(id)) {
     return res
@@ -108,9 +106,9 @@ const getCustomerByID = async (req, res) => {
 };
 
 module.exports = {
-  getCustomer,
-  postCustomer,
-  putCustomer,
+  getAllCustomers,  // Changed from getCustomer
+  createCustomer,   // Changed from postCustomer
+  updateCustomer,   // Changed from putCustomer
   deleteCustomer,
-  getCustomerByID,
+  getCustomerById   // Changed from getCustomerByID
 };

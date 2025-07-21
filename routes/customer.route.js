@@ -1,30 +1,30 @@
 const express = require("express");
 const router = express.Router();
-const mongoose = require("mongoose");
 const {
-  getCustomer,
-  postCustomer,
-  putCustomer,
-  deleteCustomer,
-  getCustomerByID,
-} = require("../controller/customer.controller");
+  getAllInvoices,
+  getInvoiceById,
+  createInvoice,
+  updateInvoice,
+  deleteInvoice
+} = require("../controller/invoice.controller");
 
-// Parameter validation middleware
-router.param('id', (req, res, next, id) => {
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    return res.status(400).json({ error: "Invalid customer ID format" });
-  }
-  next();
+// Debugging: Verify all imported functions are actually functions
+console.log('Invoice Controller types:', {
+  getAllInvoices: typeof getAllInvoices,
+  getInvoiceById: typeof getInvoiceById,
+  createInvoice: typeof createInvoice,
+  updateInvoice: typeof updateInvoice,
+  deleteInvoice: typeof deleteInvoice
 });
 
 // Routes
 router.route("/")
-  .get(getCustomer)
-  .post(postCustomer);
+  .get(getAllInvoices)
+  .post(createInvoice);
 
-router.route("/:id")
-  .get(getCustomerByID)
-  .put(putCustomer)
-  .delete(deleteCustomer);
+router.route("/:invoiceId")
+  .get(getInvoiceById)
+  .put(updateInvoice)
+  .delete(deleteInvoice);
 
 module.exports = router;
