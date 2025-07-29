@@ -1,23 +1,44 @@
-const mongoose = require("mongoose");
+const mongoose = require('mongoose');
 
-const customerSchema = new mongoose.Schema({
-  customerId: { type: String, required: true, unique: true },
-  customerName: { type: String, required: true },
-  email: { type: String, required: true, unique: true },
-  phoneNumber: { type: String, required: true },
-  address: {
-    street: String,
-    city: String,
-    state: String,
-    postalCode: String,
-    country: { type: String, default: "India" },
+const CustomerSchema = new mongoose.Schema({
+  customerName: {
+    type: String,
+    required: true,
   },
-  managerName: { type: String, required: true },
-  gstNumber: { type: String, required: true },
-  createdAt: { type: Date, default: Date.now },
-  updatedAt: { type: Date, default: Date.now },
-});
+  email: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+  phoneNumber: {
+    type: Number,
+    required: true,
+  },
+  address: {
+    type: String,
+    required: true,
+  },
+  city: {
+    type: String,
+    required: true,
+  },
+  state: {
+    type: String,
+    required: true,
+  },
+  managerFirstName: {
+    type: String,
+    required: true,
+  },
+  managerLastName: {
+    type: String,
+    required: true,
+  },
+  customerId: {
+    type: String,
+    required: true,
+    unique: true,
+  },
+}, { timestamps: true });
 
-const Customer = mongoose.model("Customer", customerSchema);
-
-module.exports = Customer;
+module.exports = mongoose.model('Customer', CustomerSchema);
