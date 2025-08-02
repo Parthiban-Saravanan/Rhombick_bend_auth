@@ -27,6 +27,7 @@ const getAllInvoices = async (req, res) => {
     const [invoices, total] = await Promise.all([
       Invoice.find(query)
         .populate('customer', 'name email')
+        .populate('items')
         .skip(skip)
         .limit(limit)
         .lean()
@@ -36,17 +37,7 @@ const getAllInvoices = async (req, res) => {
 
     console.log(`Found ${invoices.length} invoices`);
 
-    return res.status(200).json({
-      success: true,
-      count: invoices.length,
-      data: invoices,
-      pagination: {
-        page,
-        limit,
-        total,
-        pages: Math.ceil(total / limit)
-      }
-    });
+    return res.status(200).json(invoices); // Return exact invoice format
 
   } catch (error) {
     console.error('Error in getAllInvoices:', error);
@@ -61,8 +52,6 @@ const getAllInvoices = async (req, res) => {
   }
 };
 
-// Add this to your exports
 module.exports = {
-  getAllInvoices,
-  // ... keep your other controller methods
+  getAllInvoices
 };
